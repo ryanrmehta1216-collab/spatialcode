@@ -1,0 +1,233 @@
+{
+  "generatedAt": "2026-08-17T04:21:34.842Z",
+  "nodeVersion": "v24.18.0",
+  "platform": "win32 10.0.26200 (x64)",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "corpus": {
+    "totalFiles": 176,
+    "bySource": {
+      "node_modules": 89,
+      "project": 23,
+      "fixtures": 15,
+      "real-corpus": 49
+    },
+    "byLanguage": {
+      "javascript": 60,
+      "typescript": 54,
+      "c": 26,
+      "go": 3,
+      "python": 27,
+      "ruby": 3,
+      "rust": 3
+    }
+  },
+  "perLanguage": {
+    "javascript": {
+      "files": 60,
+      "lines": 4213,
+      "bytes": 114851,
+      "positions": 1194,
+      "parseSuccessRate": 100,
+      "crashes": 0,
+      "utterances": 2189,
+      "leakyUtteranceRate": 0,
+      "avgLeaksPerUtterance": 0,
+      "fallbackRate": 0,
+      "meaningfulRate": 100,
+      "ttsRiskEventsPerUtterance": 2.34,
+      "avgUtteranceChars": 113.9,
+      "simulatedWER": 23.31,
+      "werWords": 40211,
+      "worstGarbledUtterance": "NumberToRawBytes",
+      "perfectWER": 0,
+      "perfectWerWords": 40211
+    },
+    "typescript": {
+      "files": 54,
+      "lines": 12392,
+      "bytes": 423689,
+      "positions": 1252,
+      "parseSuccessRate": 100,
+      "crashes": 0,
+      "utterances": 2372,
+      "leakyUtteranceRate": 0,
+      "avgLeaksPerUtterance": 0,
+      "fallbackRate": 0,
+      "meaningfulRate": 100,
+      "ttsRiskEventsPerUtterance": 3.1,
+      "avgUtteranceChars": 144.9,
+      "simulatedWER": 19.16,
+      "werWords": 53572,
+      "worstGarbledUtterance": "getAllAccounts",
+      "perfectWER": 0,
+      "perfectWerWords": 53572
+    },
+    "c": {
+      "files": 26,
+      "lines": 8172,
+      "bytes": 321217,
+      "positions": 622,
+      "parseSuccessRate": 100,
+      "crashes": 0,
+      "utterances": 1160,
+      "leakyUtteranceRate": 0,
+      "avgLeaksPerUtterance": 0,
+      "fallbackRate": 0,
+      "meaningfulRate": 100,
+      "ttsRiskEventsPerUtterance": 1.52,
+      "avgUtteranceChars": 58.3,
+      "simulatedWER": 26.01,
+      "werWords": 10427,
+      "worstGarbledUtterance": "define isl_ast_op_min isl_ast_expr_op_min",
+      "perfectWER": 0,
+      "perfectWerWords": 10427
+    },
+    "go": {
+      "files": 3,
+      "lines": 292,
+      "bytes": 6032,
+      "positions": 75,
+      "parseSuccessRate": 100,
+      "crashes": 0,
+      "utterances": 143,
+      "leakyUtteranceRate": 0,
+      "avgLeaksPerUtterance": 0,
+      "fallbackRate": 0,
+      "meaningfulRate": 100,
+      "ttsRiskEventsPerUtterance": 0.48,
+      "avgUtteranceChars": 58.8,
+      "simulatedWER": 11.44,
+      "werWords": 1469,
+      "worstGarbledUtterance": "Calls WriteHeader on w with 1 argument: http StatusCreated",
+      "perfectWER": 0,
+      "perfectWerWords": 1469
+    },
+    "python": {
+      "files": 27,
+      "lines": 10196,
+      "bytes": 385950,
+      "positions": 647,
+      "parseSuccessRate": 100,
+      "crashes": 0,
+      "utterances": 1198,
+      "leakyUtteranceRate": 0,
+      "avgLeaksPerUtterance": 0,
+      "fallbackRate": 0,
+      "meaningfulRate": 100,
+      "ttsRiskEventsPerUtterance": 1.42,
+      "avgUtteranceChars": 139.2,
+      "simulatedWER": 16.77,
+      "werWords": 25642,
+      "worstGarbledUtterance": "barry_as_FLUFL",
+      "perfectWER": 0,
+      "perfectWerWords": 25642
+    },
+    "ruby": {
+      "files": 3,
+      "lines": 271,
+      "bytes": 4990,
+      "positions": 75,
+      "parseSuccessRate": 100,
+      "crashes": 0,
+      "utterances": 142,
+      "leakyUtteranceRate": 0,
+      "avgLeaksPerUtterance": 0,
+      "fallbackRate": 0,
+      "meaningfulRate": 100,
+      "ttsRiskEventsPerUtterance": 0.36,
+      "avgUtteranceChars": 53.6,
+      "simulatedWER": 12.08,
+      "werWords": 1316,
+      "worstGarbledUtterance": "KEY_PREFIX name",
+      "perfectWER": 0,
+      "perfectWerWords": 1316
+    },
+    "rust": {
+      "files": 3,
+      "lines": 309,
+      "bytes": 7275,
+      "positions": 75,
+      "parseSuccessRate": 100,
+      "crashes": 0,
+      "utterances": 143,
+      "leakyUtteranceRate": 0,
+      "avgLeaksPerUtterance": 0,
+      "fallbackRate": 0,
+      "meaningfulRate": 100,
+      "ttsRiskEventsPerUtterance": 0.6,
+      "avgUtteranceChars": 60.6,
+      "simulatedWER": 13.89,
+      "werWords": 1526,
+      "worstGarbledUtterance": "Calls for_each on items with 1 argument",
+      "perfectWER": 0,
+      "perfectWerWords": 1526
+    }
+  },
+  "goldStandard": {
+    "total": 153,
+    "passed": 153,
+    "passRate": 100
+  },
+  "goldFailures": [],
+  "topLeakExamples": [],
+  "topTtsRiskExamples": [
+    {
+      "file": "node_modules/@azu/format-text/index.js",
+      "text": "This is the function replace, which takes 2 parameters: context, nil, and returns function tag name if tag substring 0 2 equals and tag subs",
+      "events": 2,
+      "kinds": [
+        "camel-case boundary"
+      ]
+    },
+    {
+      "file": "node_modules/@azure/msal-browser/src/app/IPublicClientApplication.ts",
+      "text": "Comment: times Copyright c Microsoft Corporation All rights reserved times Licensed under the MIT License times divided by",
+      "events": 1,
+      "kinds": [
+        "all-caps word"
+      ]
+    },
+    {
+      "file": "test-fixtures/eval-corpus/c_algo.c",
+      "text": "Comment: Eval corpus C algorithms — sorting searching enums unions times divided by",
+      "events": 1,
+      "kinds": [
+        "non-ascii"
+      ]
+    },
+    {
+      "file": "test-fixtures/eval-corpus/go_server.go",
+      "text": "Comment: Eval corpus Go — construct minus rich sample for the robustness harness",
+      "events": 1,
+      "kinds": [
+        "non-ascii"
+      ]
+    },
+    {
+      "file": "test-fixtures/eval-corpus/python_advanced.py",
+      "text": "Eval corpus Python — construct minus rich sample for the robustness harness",
+      "events": 1,
+      "kinds": [
+        "non-ascii"
+      ]
+    },
+    {
+      "file": "test-fixtures/eval-corpus/ruby_cli.rb",
+      "text": "Comment: Eval corpus Ruby CLI — loops singleton methods rescue divided by ensure",
+      "events": 2,
+      "kinds": [
+        "non-ascii",
+        "all-caps word"
+      ]
+    },
+    {
+      "file": "test-fixtures/eval-corpus/rust_core.rs",
+      "text": "Comment: Eval corpus Rust — construct minus rich sample for the robustness harness",
+      "events": 1,
+      "kinds": [
+        "non-ascii"
+      ]
+    }
+  ],
+  "otherFailures": []
+}

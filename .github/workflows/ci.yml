@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run check-types
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build (bundles extension + webview + WASM grammars)
+        run: npm run compile
+
+      # BENCHMARKS.md / CASE_STUDY.md are generated LOCALLY via `npm run metrics`
+      # and committed — they are machine-specific proof artifacts. Regenerating
+      # them in CI would overwrite the committed numbers on every push, so the
+      # benchmarks deliberately stay out of the pipeline.
+
+      - name: Cache VS Code test download
+        uses: actions/cache@v4
+        with:
+          path: .vscode-test
+          key: vscode-test-${{ runner.os }}-${{ hashFiles('.vscode-test.mjs') }}
+
+      - name: Run tests (Linux needs a virtual display for VS Code)
+        run: xvfb-run -a npm test
+        if: runner.os == 'Linux'
+
+      - name: Run tests (Windows / macOS)
+        run: npm test
+        if: runner.os != 'Linux'
+
+      # The evaluation suite is a gate, not a report: gold-standard
+      # paraphrase accuracy must be 100% and every language must be
+      # leak-free (words-only narration contract). The corpus is sampled
+      # deterministically from the pinned node_modules + committed
+      # fixtures, so failures here are real regressions.
+      - name: Evaluation gate (gold 100%, zero symbol leaks)
+        run: |
+          npm run evaluate
+          node -e "
+            const d = require('./reports/eval-results.json');
+            const g = d.goldStandard;
+            if (g.passRate !== 100) {
+              console.error('gold accuracy', g.passRate, '% — must be 100%');
+              process.exit(1);
+            }
+            for (const [lang, v] of Object.entries(d.perLanguage)) {
+              if (v.leakyUtteranceRate > 0) {
+                console.error(lang, 'leaks', v.leakyUtteranceRate, '% — must be 0');
+                process.exit(1);
+              }
+            }
+            console.log('eval gate passed:', g.passed + '/' + g.total, 'gold, zero leaks');
+          "
+
+      - name: Package with vsce (verifies the VSIX builds and WASM grammars ship)
+        run: npm run package && npx vsce package --out spatial-code.vsix
+
+      - name: Verify WASM grammars are bundled in the VSIX
+        shell: bash
+        run: npx vsce ls | grep -q 'dist/wasm/tree-sitter.wasm' && echo 'WASM grammars are in the package ✓'

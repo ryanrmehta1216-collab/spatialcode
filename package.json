@@ -1,0 +1,409 @@
+{
+  "name": "spatial-code",
+  "displayName": "SpatialCode",
+  "description": "3D Spatial Audio for Code - Hear code structure through spatial audio cues powered by AST parsing. Designed for accessibility and enhanced code comprehension.",
+  "version": "0.1.1",
+  "preview": true,
+  "publisher": "spatialcode",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e2e",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/spatialcode/spatial-code"
+  },
+  "bugs": {
+    "url": "https://github.com/spatialcode/spatial-code/issues"
+  },
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Accessibility",
+    "Visualization"
+  ],
+  "keywords": [
+    "accessibility",
+    "audio",
+    "spatial audio",
+    "3d audio",
+    "tree-sitter",
+    "AST",
+    "screen reader",
+    "blind",
+    "visually impaired",
+    "python",
+    "c",
+    "javascript",
+    "typescript",
+    "go",
+    "rust",
+    "ruby",
+    "code comprehension"
+  ],
+  "activationEvents": [
+    "onLanguage:python",
+    "onLanguage:c",
+    "onLanguage:cpp",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:go",
+    "onLanguage:rust",
+    "onLanguage:ruby",
+    "onCommand:spatial-code.toggleAudio",
+    "onCommand:spatial-code.initAudio",
+    "onCommand:spatial-code.showInfo",
+    "onCommand:spatial-code.speakLine",
+    "onCommand:spatial-code.speakFunction",
+    "onCommand:spatial-code.speakOutline",
+    "onCommand:spatial-code.readFunction",
+    "onCommand:spatial-code.readFile",
+    "onCommand:spatial-code.tourFile",
+    "onCommand:spatial-code.tourCodebase",
+    "onCommand:spatial-code.hearMap",
+    "onCommand:spatial-code.jumpNext",
+    "onCommand:spatial-code.jumpPrev",
+    "onCommand:spatial-code.whereIsDefined",
+    "onCommand:spatial-code.whereAmI",
+    "onCommand:spatial-code.stopSpeech",
+    "onCommand:spatial-code.slowerSpeech",
+    "onCommand:spatial-code.fasterSpeech",
+    "onCommand:spatial-code.jumpTo",
+    "onCommand:spatial-code.readSelection",
+    "onCommand:spatial-code.listVoices",
+    "onCommand:spatial-code.pickVoice",
+    "onCommand:spatial-code.showTranscript"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "spatial-code.toggleAudio",
+        "title": "SpatialCode: Toggle Spatial Audio"
+      },
+      {
+        "command": "spatial-code.initAudio",
+        "title": "SpatialCode: Initialize Audio Engine"
+      },
+      {
+        "command": "spatial-code.showInfo",
+        "title": "SpatialCode: Help & Keybindings (spoken)"
+      },
+      {
+        "command": "spatial-code.speakLine",
+        "title": "SpatialCode: Speak Current Line"
+      },
+      {
+        "command": "spatial-code.speakFunction",
+        "title": "SpatialCode: Speak Enclosing Function"
+      },
+      {
+        "command": "spatial-code.speakOutline",
+        "title": "SpatialCode: Speak File Outline"
+      },
+      {
+        "command": "spatial-code.readFunction",
+        "title": "SpatialCode: Read Current Function Aloud"
+      },
+      {
+        "command": "spatial-code.readFile",
+        "title": "SpatialCode: Read Whole File Aloud"
+      },
+      {
+        "command": "spatial-code.tourFile",
+        "title": "SpatialCode: Tour File (Block by Block)"
+      },
+      {
+        "command": "spatial-code.tourCodebase",
+        "title": "SpatialCode: Tour Codebase (All Files)"
+      },
+      {
+        "command": "spatial-code.hearMap",
+        "title": "SpatialCode: Hear File Map (Flyover)"
+      },
+      {
+        "command": "spatial-code.jumpNext",
+        "title": "SpatialCode: Jump to Next Definition"
+      },
+      {
+        "command": "spatial-code.jumpPrev",
+        "title": "SpatialCode: Jump to Previous Definition"
+      },
+      {
+        "command": "spatial-code.whereIsDefined",
+        "title": "SpatialCode: Where Is This Defined?"
+      },
+      {
+        "command": "spatial-code.whereAmI",
+        "title": "SpatialCode: Where Am I?"
+      },
+      {
+        "command": "spatial-code.stopSpeech",
+        "title": "SpatialCode: Stop Talking"
+      },
+      {
+        "command": "spatial-code.slowerSpeech",
+        "title": "SpatialCode: Speak Slower"
+      },
+      {
+        "command": "spatial-code.fasterSpeech",
+        "title": "SpatialCode: Speak Faster"
+      },
+      {
+        "command": "spatial-code.jumpTo",
+        "title": "SpatialCode: Jump to Definition by Name"
+      },
+      {
+        "command": "spatial-code.readSelection",
+        "title": "SpatialCode: Read Selection Aloud"
+      },
+      {
+        "command": "spatial-code.listVoices",
+        "title": "SpatialCode: List Available Voices"
+      },
+      {
+        "command": "spatial-code.pickVoice",
+        "title": "SpatialCode: Pick Narration Voice"
+      },
+      {
+        "command": "spatial-code.showTranscript",
+        "title": "SpatialCode: Show Transcript Log"
+      }
+    ],
+    "configuration": {
+      "title": "SpatialCode",
+      "properties": {
+        "spatialCode.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable spatial audio cues"
+        },
+        "spatialCode.tonesEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable tone beeps (pitch/pan depth cues). Off by default — narration carries the structure; turn this on if you want the spatial beep layer back."
+        },
+        "spatialCode.volume": {
+          "type": "number",
+          "default": 0.5,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Master volume for spatial audio cues (0.0 to 1.0)"
+        },
+        "spatialCode.baseFrequency": {
+          "type": "number",
+          "default": 880,
+          "minimum": 100,
+          "maximum": 2000,
+          "description": "Base frequency in Hz for top-level code (depth 0). Higher = brighter tone."
+        },
+        "spatialCode.frequencyDropPerLevel": {
+          "type": "number",
+          "default": 150,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Frequency drop in Hz per scope depth level. Higher = more dramatic pitch change."
+        },
+        "spatialCode.cueDurationMs": {
+          "type": "number",
+          "default": 150,
+          "minimum": 50,
+          "maximum": 500,
+          "description": "Duration of each audio cue in milliseconds. Shorter = more responsive."
+        },
+        "spatialCode.speechEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable spoken narration (local text-to-speech) in addition to audio cues."
+        },
+        "spatialCode.speechRate": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.5,
+          "maximum": 2,
+          "description": "Speech rate for spoken narration (0.5 = slow, 1 = normal, 2 = fast)."
+        },
+        "spatialCode.speechFillers": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add natural filler words (\"um\", \"uh\", \"so\", \"you know\") to narration at clause boundaries. Off by default: the target audience is screen-reader users who need maximum information density. Turn on for a more conversational demo tone."
+        },
+        "spatialCode.voiceName": {
+          "type": "string",
+          "default": "",
+          "description": "Name of the text-to-speech voice to use for narration (leave empty for your system default). Run \"SpatialCode: List Available Voices\" (Ctrl+Alt+V) to hear the voices installed on your system."
+        },
+        "spatialCode.verbosity": {
+          "type": "string",
+          "enum": [
+            "whisper",
+            "standard",
+            "detailed"
+          ],
+          "default": "standard",
+          "description": "How chatty SpatialCode is as you move through code. whisper = tones only (silent narration); standard = announce entering/leaving functions, classes and loops; detailed = announce every scope change."
+        },
+        "spatialCode.diagnosticsEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Speak errors and warnings aloud as they appear in the active file (e.g. \"Error on line 12. Cannot find name foo\")."
+        },
+        "spatialCode.readTerminalOutput": {
+          "type": "boolean",
+          "default": true,
+          "description": "Read integrated-terminal command output aloud as it runs, and announce when a command finishes."
+        },
+        "spatialCode.announceUnsupported": {
+          "type": "boolean",
+          "default": true,
+          "description": "Speak a short notice when you open a file whose language SpatialCode doesn't support (so silence is never mistaken for a broken extension)."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "spatial-code.toggleAudio",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a"
+      },
+      {
+        "command": "spatial-code.speakLine",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l"
+      },
+      {
+        "command": "spatial-code.speakFunction",
+        "key": "ctrl+alt+f",
+        "mac": "cmd+alt+f"
+      },
+      {
+        "command": "spatial-code.speakOutline",
+        "key": "ctrl+alt+o",
+        "mac": "cmd+alt+o"
+      },
+      {
+        "command": "spatial-code.readFunction",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r"
+      },
+      {
+        "command": "spatial-code.readFile",
+        "key": "ctrl+alt+shift+r",
+        "mac": "cmd+alt+shift+r"
+      },
+      {
+        "command": "spatial-code.tourFile",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t"
+      },
+      {
+        "command": "spatial-code.tourCodebase",
+        "key": "ctrl+alt+shift+t",
+        "mac": "cmd+alt+shift+t"
+      },
+      {
+        "command": "spatial-code.hearMap",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m"
+      },
+      {
+        "command": "spatial-code.jumpNext",
+        "key": "ctrl+alt+down",
+        "mac": "cmd+alt+down"
+      },
+      {
+        "command": "spatial-code.jumpPrev",
+        "key": "ctrl+alt+up",
+        "mac": "cmd+alt+up"
+      },
+      {
+        "command": "spatial-code.whereIsDefined",
+        "key": "ctrl+alt+d",
+        "mac": "cmd+alt+d"
+      },
+      {
+        "command": "spatial-code.whereAmI",
+        "key": "ctrl+alt+w",
+        "mac": "cmd+alt+w"
+      },
+      {
+        "command": "spatial-code.stopSpeech",
+        "key": "ctrl+alt+escape",
+        "mac": "cmd+alt+escape"
+      },
+      {
+        "command": "spatial-code.slowerSpeech",
+        "key": "ctrl+alt+[",
+        "mac": "cmd+alt+["
+      },
+      {
+        "command": "spatial-code.fasterSpeech",
+        "key": "ctrl+alt+]",
+        "mac": "cmd+alt+]"
+      },
+      {
+        "command": "spatial-code.jumpTo",
+        "key": "ctrl+alt+g",
+        "mac": "cmd+alt+g"
+      },
+      {
+        "command": "spatial-code.readSelection",
+        "key": "ctrl+alt+s",
+        "mac": "cmd+alt+s"
+      },
+      {
+        "command": "spatial-code.listVoices",
+        "key": "ctrl+alt+v",
+        "mac": "cmd+alt+v"
+      },
+      {
+        "command": "spatial-code.showInfo",
+        "key": "ctrl+alt+h",
+        "mac": "cmd+alt+h"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production && node scripts/generate-icon.mjs",
+    "compile-tests": "tsc -p tsconfig.test.json",
+    "watch-tests": "tsc -p tsconfig.test.json -w",
+    "pretest": "npm run compile-tests && npm run compile",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src --ext .ts",
+    "metrics": "node scripts/run-metrics.mjs",
+    "evaluate": "node scripts/run-eval.mjs",
+    "test": "vscode-test",
+    "postinstall": "node scripts/copy-wasm.mjs"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.125.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.28.1",
+    "eslint": "^10.5.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1"
+  },
+  "dependencies": {
+    "@cursorless/tree-sitter-wasms": "^0.9.0",
+    "web-tree-sitter": "^0.26.11"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}

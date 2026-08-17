@@ -1,0 +1,154 @@
+{
+  "generatedAt": "2026-08-17T04:17:13.265Z",
+  "extensionId": "spatialcode.spatial-code",
+  "fixture": "typescript.ts",
+  "tasks": [
+    {
+      "task": "Speak the current line",
+      "command": "spatial-code.speakLine",
+      "passed": true,
+      "detail": "resolved"
+    },
+    {
+      "task": "Speak the enclosing function",
+      "command": "spatial-code.speakFunction",
+      "passed": true,
+      "detail": "resolved"
+    },
+    {
+      "task": "Speak the file outline",
+      "command": "spatial-code.speakOutline",
+      "passed": true,
+      "detail": "resolved"
+    },
+    {
+      "task": "Where am I",
+      "command": "spatial-code.whereAmI",
+      "passed": true,
+      "detail": "resolved"
+    },
+    {
+      "task": "Read the current function aloud",
+      "command": "spatial-code.readFunction",
+      "passed": true,
+      "detail": "resolved"
+    },
+    {
+      "task": "Tour the whole file",
+      "command": "spatial-code.tourFile",
+      "passed": true,
+      "detail": "resolved"
+    },
+    {
+      "task": "Tour the codebase",
+      "command": "spatial-code.tourCodebase",
+      "passed": true,
+      "detail": "resolved"
+    },
+    {
+      "task": "Hear the file map",
+      "command": "spatial-code.hearMap",
+      "passed": true,
+      "detail": "resolved"
+    },
+    {
+      "task": "Read the file aloud",
+      "command": "spatial-code.readFile",
+      "passed": true,
+      "detail": "resolved"
+    },
+    {
+      "task": "Jump to next definition",
+      "command": "spatial-code.jumpNext",
+      "passed": true,
+      "detail": "resolved"
+    },
+    {
+      "task": "Jump to next definition again",
+      "command": "spatial-code.jumpNext",
+      "passed": true,
+      "detail": "resolved"
+    },
+    {
+      "task": "Jump to previous definition",
+      "command": "spatial-code.jumpPrev",
+      "passed": true,
+      "detail": "resolved"
+    },
+    {
+      "task": "Speak selection (nothing selected → notice)",
+      "command": "spatial-code.readSelection",
+      "passed": true,
+      "detail": "resolved"
+    }
+  ],
+  "taskPassRate": 100,
+  "narrationTrace": [
+    {
+      "line": 1,
+      "depth": 0,
+      "narration": "Line 1. Comment: times SpatialCode Test Fixture TypeScript times equals equals equals equals equals equals equals equals equals equals equals equals equals times times Navigate your cursor to each line marked with DEPTH N times You should hear distinct spatial audio cues for each depth level times TypeScript adds interface type alias and enum scope levels times divided by"
+    },
+    {
+      "line": 8,
+      "depth": 0,
+      "narration": "Line 8. Comment: times SpatialCode Test Fixture TypeScript times equals equals equals equals equals equals equals equals equals equals equals equals equals times times Navigate your cursor to each line marked with DEPTH N times You should hear distinct spatial audio cues for each depth level times TypeScript adds interface type alias and enum scope levels times divided by"
+    },
+    {
+      "line": 15,
+      "depth": 1,
+      "narration": "Now inside the interface UserProfile."
+    },
+    {
+      "line": 22,
+      "depth": 1,
+      "narration": "That's the end of the interface UserProfile. Now inside the enum LogLevel."
+    },
+    {
+      "line": 29,
+      "depth": 0,
+      "narration": "That's the end of the enum LogLevel."
+    },
+    {
+      "line": 36,
+      "depth": 2,
+      "narration": "Now inside the function processData, which takes 1 parameter: data, a T, and returns a void, and calls keys, log; has 1 loop; has 1 condition."
+    },
+    {
+      "line": 43,
+      "depth": 5,
+      "narration": "Now inside the for loop, going through keys one item at a time."
+    },
+    {
+      "line": 50,
+      "depth": 4,
+      "narration": "Line 50. This is the switch statement."
+    },
+    {
+      "line": 57,
+      "depth": 0,
+      "narration": "That's the end of the for loop, going through keys one item at a time. That's the end of the function processData, which takes 1 parameter: data, a T, and returns a void, and calls keys, log; has 1 loop; has 1 condition."
+    },
+    {
+      "line": 64,
+      "depth": 2,
+      "narration": "Now inside the abstract class DataService, with 1 method: process. Now inside the async method process, which takes no parameters, and returns a Promise of void, and calls fetch, save, error; has 1 condition."
+    },
+    {
+      "line": 71,
+      "depth": 4,
+      "narration": "Line 71. This is the try block."
+    },
+    {
+      "line": 78,
+      "depth": 1,
+      "narration": "That's the end of the async method process, which takes no parameters, and returns a Promise of void, and calls fetch, save, error; has 1 condition."
+    },
+    {
+      "line": 85,
+      "depth": 0,
+      "narration": "That's the end of the abstract class DataService, with 1 method: process."
+    }
+  ],
+  "notes": []
+}
